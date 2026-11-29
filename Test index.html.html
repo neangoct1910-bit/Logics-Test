@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ប្រឡងអនុវត្តគណិតវិទ្យាថ្នាក់ទី១០ - មេរៀនទី១៖ តក្កវិទ្យា</title>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Koulen&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --level1: #10b981;
+            --level2: #f59e0b;
+            --level3: #ef4444;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Battambang', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            margin: 0;
+            padding: 20px;
+            user-select: none;
+        }
+
+        textarea, input {
+            user-select: text;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-family: 'Koulen', cursive;
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin: 0 0 10px 0;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #475569;
+            font-weight: bold;
+        }
+
+        .status-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 12px 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .violation-pill {
+            background: #dc2626;
+            color: #ffffff;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .student-info-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            background: #f1f5f9;
+            padding: 18px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .info-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-field label {
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: var(--primary);
+        }
+
+        .info-field input {
+            padding: 8px 12px;
+            border: 1px solid #94a3b8;
+            border-radius: 8px;
+            font-family: 'Battambang', sans-serif;
+            font-size: 1rem;
+            background: #ffffff;
+        }
+
+        .udl-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            background: #eff6ff;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #bfdbfe;
+        }
+
+        .btn {
+            font-family: 'Battambang', sans-serif;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--secondary);
+        }
+
+        .btn:hover:not(:disabled) {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .level-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            font-size: 1.05rem;
+            border-radius: 30px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-family: 'Battambang', sans-serif;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .tab-all { background: #e2e8f0; color: #1e293b; }
+        .tab-all.active { background: var(--primary); color: white; }
+
+        .tab-1 { background: #d1fae5; color: #065f46; }
+        .tab-1.active { background: var(--level1); color: white; box-shadow: 0 4px 12px rgba(16,185,129,0.3); }
+
+        .tab-2 { background: #fef3c7; color: #92400e; }
+        .tab-2.active { background: var(--level2); color: white; box-shadow: 0 4px 12px rgba(245,158,11,0.3); }
+
+        .tab-3 { background: #fee2e2; color: #991b1b; }
+        .tab-3.active { background: var(--level3); color: white; box-shadow: 0 4px 12px rgba(239,68,68,0.3); }
+
+        .section-title {
+            font-family: 'Koulen', cursive;
+            font-size: 1.5rem;
+            color: var(--primary);
+            border-left: 5px solid var(--secondary);
+            padding-left: 15px;
+            margin: 35px 0 20px 0;
+        }
+
+        .question-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #ffffff;
+            position: relative;
+            transition: box-shadow 0.2s;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .badge-1 { background: #d1fae5; color: #065f46; }
+        .badge-2 { background: #fef3c7; color: #92400e; }
+        .badge-3 { background: #fee2e2; color: #991b1b; }
+
+        .q-text {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .option-label:hover {
+            background: #f1f5f9;
+        }
+
+        .option-label input {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .scaffold-box {
+            display: none;
+            background: #f0fdf4;
+            border-left: 4px solid var(--level1);
+            padding: 12px 15px;
+            margin-top: 10px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .answer-box {
+            display: none;
+            background: #eff6ff;
+            border-left: 4px solid var(--secondary);
+            padding: 12px 15px;
+            margin-top: 10px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .small-btn {
+            font-family: 'Battambang', sans-serif;
+            font-size: 0.85rem;
+            padding: 5px 12px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            cursor: pointer;
+        }
+
+        .small-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .ans-btn {
+            display: none;
+            border-color: var(--secondary);
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .written-area {
+            width: 100%;
+            min-height: 110px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: 'Battambang', sans-serif;
+            font-size: 1rem;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        .truth-table-ref {
+            display: none;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 8px;
+        }
+
+        th {
+            background: #1e3a8a;
+            color: white;
+        }
+
+        .math {
+            font-family: 'Times New Roman', serif;
+            font-size: 1.15rem;
+            font-weight: bold;
+        }
+
+        .overbar {
+            text-decoration: overline;
+        }
+
+        .score-banner {
+            display: none;
+            background: #1e3a8a;
+            color: white;
+            padding: 22px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.15rem;
+            margin-top: 20px;
+        }
+
+        /* Modal Overlay for Warning & Permanent Lockout */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.78);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            max-width: 500px;
+            width: 100%;
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+            border-top: 6px solid #dc2626;
+        }
+
+        .modal-title {
+            font-family: 'Koulen', cursive;
+            font-size: 1.6rem;
+            color: #dc2626;
+            margin-bottom: 12px;
+        }
+
+        .modal-text {
+            font-size: 1rem;
+            color: #334155;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+    
+        .upload-box {
+            margin: 10px 0 12px 0;
+            padding: 12px;
+            background: #f8fafc;
+            border: 1px dashed #94a3b8;
+            border-radius: 10px;
+        }
+        .upload-label {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-weight: bold;
+            padding: 7px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.92rem;
+            border: 1px solid #7dd3fc;
+        }
+        .upload-label:hover {
+            background: #bae6fd;
+        }
+        .img-preview {
+            display: none;
+            max-width: 100%;
+            max-height: 260px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- Anti-Cheat Warning / Lockout Modal -->
+<div id="antiCheatModal" class="modal-backdrop">
+    <div class="modal-card">
+        <div id="modalTitle" class="modal-title">⚠️ ការព្រមានលើកទី ១!</div>
+        <div id="modalText" class="modal-text">
+            ប្រព័ន្ធបានរកឃើញថាអ្នកបានចុចចេញពីផ្ទាំងប្រឡង (ប្តូរ Tab ឬបង្រួម/ចាកចេញពី Browser)។<br>
+            <strong>ប្រសិនបើអ្នកចុចចេញម្តងទៀត (លើកទី ២) ប្រព័ន្ធនឹងបិទការប្រឡងភ្លាម ហើយអ្នកនឹងចូលប្រឡងវិញលែងបានទេ!</strong>
+        </div>
+        <button id="modalBtn" class="btn btn-active" onclick="closeAntiCheatModal()">ខ្ញុំយល់ហើយ — បន្តប្រឡង</button>
+    </div>
+</div>
+
+<div class="container">
+    <header>
+        <h1>វិញ្ញាសាអនុវត្តគណិតវិទ្យា ថ្នាក់ទី១០</h1>
+        <div class="subtitle">មេរៀនទី១៖ តក្កវិទ្យា (សំណើ និងឈ្នាប់តក្កវិទ្យា) — ប្រព័ន្ធតាមដាន និងបញ្ជូនពិន្ទុទៅ Google Sheets</div>
+    </header>
+
+    <div id="statusBar" class="status-bar">
+        <div id="statusMessage">
+            🛡️ <strong>បទបញ្ជាប្រឡង៖</strong> អាចចេញថតរូបចម្លើយសរសេរ និង Upload បានដោយគ្មានការព្រមាន · រលត់ទូរសព្ទគ្មានការព្រមាន។ ប្តូរ Tab, បើក AI/Sidebar ឬ Copy-Paste៖ <strong>១ ដង</strong> ព្រមាន · <strong>២ ដង</strong> បិទមិនឱ្យចូលវិញ!
+        </div>
+        <div class="violation-pill" id="violationBadge">ការចុចចេញ៖ ០ / ២ ដង</div>
+    </div>
+
+    <!-- Student Information -->
+    <div class="student-info-bar">
+        <div class="info-field">
+            <label for="studentName">ឈ្មោះសិស្ស៖ *</label>
+            <input type="text" id="studentName" placeholder="បញ្ចូលឈ្មោះពេញរបស់អ្នក...">
+        </div>
+        <div class="info-field">
+            <label for="studentClass">ថ្នាក់ទី៖ *</label>
+            <input type="text" id="studentClass" placeholder="ឧ. ១០ ក">
+        </div>
+        <div class="info-field">
+            <label for="studentId">លេខរៀង / អត្តលេខ៖</label>
+            <input type="text" id="studentId" placeholder="ឧ. ០១">
+        </div>
+    </div>
+
+    <!-- UDL Support Toolbar -->
+    <div class="udl-toolbar">
+        <button class="btn" onclick="toggleRefTable()">📊 តារាងភាពពិតជំនួយ (UDL)</button>
+        <button class="btn" onclick="toggleAllScaffolds()">💡 បង្ហាញ/លាក់ គន្លឹះណែនាំ</button>
+        <button class="btn" id="globalAnsBtn" style="display: none;" onclick="toggleAllAnswers()">✅ បង្ហាញ/លាក់ ចម្លើយ និងដំណោះស្រាយ</button>
+        <button class="btn" onclick="changeFontSize(1)">🔍 ពង្រីកអក្សរ (A+)</button>
+        <button class="btn" onclick="changeFontSize(-1)">🔎 បង្រួមអក្សរ (A-)</button>
+    </div>
+
+    <!-- UDL Truth Table Reference -->
+    <div id="refTable" class="truth-table-ref">
+        <strong>📌 សង្ខេបរូបមន្ត និងតារាងភាពពិតសម្រាប់ជំនួយការគិត (UDL Representation):</strong>
+        <table>
+            <tr>
+                <th><span class="math">p</span></th>
+                <th><span class="math">q</span></th>
+                <th>មិន <span class="math">(<span class="overbar">p</span>)</span></th>
+                <th>និង <span class="math">(p &and; q)</span></th>
+                <th>ឬ <span class="math">(p &or; q)</span></th>
+                <th>នាំឱ្យ <span class="math">(p &rArr; q)</span></th>
+                <th>សមមូល <span class="math">(p &hArr; q)</span></th>
+            </tr>
+            <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+            <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+            <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+            <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+        </table>
+    </div>
+
+    <!-- Differentiation Level Filters -->
+    <div class="level-tabs">
+        <button class="tab-btn tab-all active" onclick="filterLevel('all', this)">បង្ហាញទាំងអស់ (១៣ លំហាត់)</button>
+        <button class="tab-btn tab-1" onclick="filterLevel('1', this)">កម្រិតទី១៖ មូលដ្ឋានគ្រឹះ</button>
+        <button class="tab-btn tab-2" onclick="filterLevel('2', this)">កម្រិតទី២៖ មធ្យម & អនុវត្ត</button>
+        <button class="tab-btn tab-3" onclick="filterLevel('3', this)">កម្រិតទី៣៖ ត្រិះរិះស៊ីជម្រៅ</button>
+    </div>
+
+    <!-- PART I: 10 QCM (Answer keys are NOT stored in client HTML) -->
+    <div class="section-title">ផ្នែកទី ១៖ លំហាត់ជ្រើសរើសពហុចម្លើយ (QCM) ចំនួន ១០ សំណួរ</div>
+    <div id="qcm-container">
+        <div class="question-card" data-level="1" data-qid="q1">
+            <span class="badge badge-1">កម្រិតទី១៖ មូលដ្ឋានគ្រឹះ</span>
+            <div class="q-text">១. ក្នុងចំណោមអំណះអំណាងខាងក្រោម តើមួយណា <u>មិនមែនជាសំណើ</u>?</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q1" value="0"> ក. ៥ ជាចំនួនបឋម។</label>
+                <label class="option-label"><input type="radio" name="q1" value="1"> ខ. ខែធ្នូមាន ៥ ថ្ងៃ។</label>
+                <label class="option-label"><input type="radio" name="q1" value="2"> គ. គាត់ជាសិស្សពូកែ។</label>
+                <label class="option-label"><input type="radio" name="q1" value="3"> ឃ. <span class="math">15</span> ចែកដាច់នឹង <span class="math">3</span>។</label>
+            </div>
+            <div class="action-row">
+                <button class="small-btn" onclick="toggleBox(this, 'scaffold')">💡 គន្លឹះណែនាំ</button>
+                <button class="small-btn ans-btn" onclick="toggleBox(this, 'answer')">✅ មើលចម្លើយ</button>
+            </div>
+            <div class="scaffold-box"><strong>ជំហានគិត៖</strong> សំណើ គឺជាអំណះអំណាងដែលគេអាចសម្រេចបានយ៉ាងច្បាស់លាស់ថា <strong>ពិត</strong> ឬ <strong>មិនពិត</strong>។</div>
+            <div class="answer-box" id="ans-q1"></div>
+        </div>
+
+        <div class="question-card" data-level="1" data-qid="q2">
+            <span class="badge badge-1">កម្រិតទី១៖ មូលដ្ឋានគ្រឹះ</span>
+            <div class="q-text">២. គេមានសំណើ <span class="math">p</span>៖ «ដារ៉ាជាសិស្សចូលចិត្តរៀនគណិតវិទ្យា»។ តើសំណើឈ្នាប់មិន <span class="math"><span class="overbar">p</span></span> គឺជាអ្វី?</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q2" value="0"> ក. ដារ៉ាចូលចិត្តរៀនរូបវិទ្យា។</label>
+                <label class="option-label"><input type="radio" name="q2" value="1"> ខ. ដារ៉ាជាសិស្សមិនចូលចិត្តរៀនគណិតវិទ្យា។</label>
+                <label class="option-label"><input type="radio" name="q2" value="2"> គ. ដារ៉ាជាសិស្សពូកែគណិតវិទ្យា។</label>
+                <label class="option-label"><input type="radio" name="q2" value="3"> ឃ. ដារ៉ាមិនមែនជាសិស្សទេ។</label>
+            </div>
+            <div class="action-row">
+                <button class="small-btn" onclick="toggleBox(this, 'scaffold')">💡 គន្លឹះណែនាំ</button>
+                <button class="small-btn ans-btn" onclick="toggleBox(this, 'answer')">✅ មើលចម្លើយ</button>
+            </div>
+            <div class="scaffold-box"><strong>ជំហានគិត៖</strong> ដើម្បីសរសេរសំណើបដិសេធ <span class="math"><span class="overbar">p</span></span> គេច្រើនដាក់ពាក្យ «មិន» នៅពីមុខកិរិយាស័ព្ទសំខាន់នៃប្រយោគ។</div>
+            <div class="answer-box" id="ans-q2"></div>
+        </div>
+
+        <div class="question-card" data-level="1" data-qid="q3">
+            <span class="badge badge-1">កម្រិតទី១៖ មូលដ្ឋានគ្រឹះ</span>
+            <div class="q-text">៣. គេមានសំណើ <span class="math">p</span>៖ «<span class="math">7</span> ជាតួចែកនៃ <span class="math">15</span>» និង <span class="math">q</span>៖ «<span class="math">7</span> ជាចំនួនបឋម»។ ចូរកំណត់តម្លៃភាពពិតនៃ <span class="math">p &and; q</span>។</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q3" value="0"> ក. <span class="math">ត(p &and; q) = 0</span></label>
+                <label class="option-label"><input type="radio" name="q3" value="1"> ខ. <span class="math">ត(p &and; q) = 1</span></label>
+                <label class="option-label"><input type="radio" name="q3" value="2"> គ. មិនអាចកំណត់បាន</label>
+                <label class="option-label"><input type="radio" name="q3" value="3"> ឃ. ទាំង <span class="math">0</span> និង <span class="math">1</span></label>
+            </div>
+            <div class="action-row">
+                <button class="small-btn" onclick="toggleBox(this, 'scaffold')">💡 គន្លឹះណែនាំ</button>
+                <button class="small-btn ans-btn" onclick="toggleBox(this, 'answer')">✅ មើលចម្លើយ</button>
+            </div>
+            <div class="scaffold-box"><strong>ជំហានគិត៖</strong> សំណើ <span class="math">p &and; q</span> ពិតតែករណី <span class="math">p</span> និង <span class="math">q</span> ពិតទាំងពីរប៉ុណ្ណោះ។</div>
+            <div class="answer-box" id="ans-q3"></div>
+        </div>
+
+        <div class="question-card" data-level="1" data-qid="q4">
+            <span class="badge badge-1">កម្រិតទី១៖ មូលដ្ឋានគ្រឹះ</span>
+            <div class="q-text">៤. តើសំណើឈ្នាប់ឬ <span class="math">p &or; q</span> ជាសំណើ<u>មិនពិត</u>នៅពេលណា?</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q4" value="0"> ក. នៅពេល <span class="math">p</span> ពិត និង <span class="math">q</span> មិនពិត</label>
+                <label class="option-label"><input type="radio" name="q4" value="1"> ខ. នៅពេល <span class="math">p</span> និង <span class="math">q</span> មិនពិតទាំងពីរ</label>
+                <label class="option-label"><input type="radio" name="q4" value="2"> គ. នៅពេល <span class="math">p</span> និង <span class="math">q</span> ពិតទាំងពីរ</label>
+                <label class="option-label"><input type="radio" name="q4" value="3"> ឃ. នៅពេល <span class="math">p</span> មិនពិត និង <span class="math">q</span> ពិត</label>
+            </div>
+            <div class="action-row">
+                <button class="small-btn" onclick="toggleBox(this, 'scaffold')">💡 គន្លឹះណែនាំ</button>
+                <button class="small-btn ans-btn" onclick="toggleBox(this, 'answer')">✅ មើលចម្លើយ</button>
+            </div>
+            <div class="scaffold-box"><strong>ជំហានគិត៖</strong> ពិនិត្យមើលជួរដេកចុងក្រោយនៃតារាងភាពពិតរបស់ឈ្នាប់ឬ <span class="math">(p &or; q)</span>។</div>
+            <div class="answer-box" id="ans-q4"></div>
+        </div>
+
+        <div class="question-card" data-level="2" data-qid="q5">
+            <span class="badge badge-2">កម្រិតទី២៖ មធ្យម & អនុវត្ត</span>
+            <div class="q-text">៥. តើសំណើលក្ខខណ្ឌខាងក្រោមមួយណា មានតម្លៃភាពពិតស្មើនឹង <span class="math">0</span> (មិនពិត)?</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q5" value="0"> ក. បើ <span class="math">2 + 3 = 5</span> នោះ <span class="math">4 &gt; 1</span></label>
+                <label class="option-label"><input type="radio" name="q5" value="1"> ខ. បើ <span class="math">2 + 3 = 6</span> នោះ <span class="math">4 &gt; 1</span></label>
+                <label class="option-label"><input type="radio" name="q5" value="2"> គ. បើ <span class="math">2 + 3 = 6</span> នោះ <span class="math">4 &lt; 1</span></label>
+                <label class="option-label"><input type="radio" name="q5" value="3"> ឃ. បើ <span class="math">2 + 3 = 5</span> នោះ <span class="math">4 &lt; 1</span></label>
+            </div>
+            <div class="action-row">
+                <button class="small-btn" onclick="toggleBox(this, 'scaffold')">💡 គន្លឹះណែនាំ</button>
+                <button class="small-btn ans-btn" onclick="toggleBox(this, 'answer')">✅ មើលចម្លើយ</button>
+            </div>
+            <div class="scaffold-box"><strong>ជំហានគិត៖</strong> សំណើ <span class="math">p &rArr; q</span> មិនពិតតែក្នុងករណី <span class="math">p</span> ពិត (1) ហើយ <span class="math">q</span> មិនពិត (0)។</div>
+            <div class="answer-box" id="ans-q5"></div>
+        </div>
+
+        <div class="question-card" data-level="2" data-qid="q6">
+            <span class="badge badge-2">កម្រិតទី២៖ មធ្យម & អនុវត្ត</span>
+            <div class="q-text">៦. តាមលក្ខណៈតក្កវិទ្យា តើសំណើ <span class="math">p &rArr; q</span> មានតម្លៃភាពពិតដូចគ្នាជានិច្ចទៅនឹងសំណើមួយណា?</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q6" value="0"> ក. <span class="math">q &rArr; p</span></label>
+                <label class="option-label"><input type="radio" name="q6" value="1"> ខ. <span class="math"><span class="overbar">p</span> &rArr; <span class="overbar">q</span></span></label>
+                <label class="option-label"><input type="radio" name="q6" value="2"> គ. <span class="math"><span class="overbar">q</span> &rArr; <span class="overbar">p</span></span></label>
+                <label class="option-label"><input type="radio" name="q6" value="3"> ឃ. <span class="math">p &and; <span class="overbar">q</span></span></label>
+            </div>
+            <div class="action-row">
+                <button class="small-btn" onclick="toggleBox(this, 'scaffold')">💡 គន្លឹះណែនាំ</button>
+                <button class="small-btn ans-btn" onclick="toggleBox(this, 'answer')">✅ មើលចម្លើយ</button>
+            </div>
+            <div class="scaffold-box"><strong>ជំហានគិត៖</strong> ពិនិត្យសំណើផ្ទុយឆ្លាស់ (Contrapositive) នៃ <span class="math">p &rArr; q</span>។</div>
+            <div class="answer-box" id="ans-q6"></div>
+        </div>
+
+        <div class="question-card" data-level="2" data-qid="q7">
+            <span class="badge badge-2">កម្រិតទី២៖ មធ្យម & អនុវត្ត</span>
+            <div class="q-text">៧. គេមានសំណើ <span class="math">s</span>៖ <span class="math">1<sup>2</sup> + 2<sup>2</sup> + 3<sup>2</sup> &lt; (1 + 2 + 3)<sup>2</sup></span>។ ចូរកំណត់តម្លៃភាពពិតនៃសំណើ <span class="math"><span class="overbar">s</span></span>។</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q7" value="0"> ក. <span class="math">ត(<span class="overbar">s</span>) = 0</span></label>
+                <label class="option-label"><input type="radio" name="q7" value="1"> ខ. <span class="math">ត(<span class="overbar">s</span>) = 1</span></label>
+                <label class="option-label"><input type="radio" name="q7" value="2"> គ. <span class="math">ត(s) = 0</span></label>
+                <label class="option-label"><input type="radio" name="q7" value="3"> ឃ. គ្មានចម្លើយត្រឹមត្រូវ</label>
+            </div>
+            <div class="action-row">
+                <button class="small-btn" onclick="toggleBox(this, 'scaffold')">💡 គន្លឹះណែនាំ</button>
+                <button class="small-btn ans-btn" onclick="toggleBox(this, 'answer')">✅ មើលចម្លើយ</button>
+            </div>
+            <div class="scaffold-box"><strong>ជំហានគិត៖</strong> គណនា <span class="math">1+4+9</span> និង <span class="math">6<sup>2</sup></span> រួចកំណត់ <span class="math">ត(s)</span> មុននឹងយក <span class="math"><span class="overbar">s</span></span>។</div>
+            <div class="answer-box" id="ans-q7"></div>
+        </div>
+
+        <div class="question-card" data-level="2" data-qid="q8">
+            <span class="badge badge-2">កម្រិតទី២៖ មធ្យម & អនុវត្ត</span>
+            <div class="q-text">៨. គេមានសំណើ <span class="math">p</span>៖ «<span class="math">x<sup>2</sup> = 9</span>» និង <span class="math">q</span>៖ «<span class="math">x = 3</span>» ចំពោះគ្រប់ <span class="math">x &isin; &#8477;</span>។ តើសំណើ <span class="math">p &hArr; q</span> ពិតឬមិនពិត? ព្រោះអ្វី?</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q8" value="0"> ក. ពិត ព្រោះ <span class="math">3<sup>2</sup> = 9</span></label>
+                <label class="option-label"><input type="radio" name="q8" value="1"> ខ. មិនពិត ព្រោះបើ <span class="math">x = -3</span> នាំឱ្យ <span class="math">p</span> ពិត តែ <span class="math">q</span> មិនពិត</label>
+                <label class="option-label"><input type="radio" name="q8" value="2"> គ. ពិត ព្រោះ <span class="math">p &rArr; q</span> ពិត</label>
+                <label class="option-label"><input type="radio" name="q8" value="3"> ឃ. មិនពិត ព្រោះ <span class="math">q &rArr; p</span> មិនពិត</label>
+            </div>
+            <div class="action-row">
+                <button class="small-btn" onclick="toggleBox(this, 'scaffold')">💡 គន្លឹះណែនាំ</button>
+                <button class="small-btn ans-btn" onclick="toggleBox(this, 'answer')">✅ មើលចម្លើយ</button>
+            </div>
+            <div class="scaffold-box"><strong>ជំហានគិត៖</strong> សាកល្បងតម្លៃ <span class="math">x = -3</span> ក្នុងសំណើទាំងពីរ។</div>
+            <div class="answer-box" id="ans-q8"></div>
+        </div>
+
+        <div class="question-card" data-level="3" data-qid="q9">
+            <span class="badge badge-3">កម្រិតទី៣៖ ត្រិះរិះស៊ីជម្រៅ</span>
+            <div class="q-text">៩. ឧបមាថាសំណើ <span class="math">(p &and; q) &rArr; r</span> ជាសំណើ<u>មិនពិត</u>។ តើតម្លៃភាពពិតនៃ <span class="math">p, q, r</span> រៀងគ្នាគឺជាអ្វី?</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q9" value="0"> ក. <span class="math">1, 0, 0</span></label>
+                <label class="option-label"><input type="radio" name="q9" value="1"> ខ. <span class="math">0, 1, 0</span></label>
+                <label class="option-label"><input type="radio" name="q9" value="2"> គ. <span class="math">1, 1, 1</span></label>
+                <label class="option-label"><input type="radio" name="q9" value="3"> ឃ. <span class="math">1, 1, 0</span></label>
+            </div>
+            <div class="action-row">
+                <button class="small-btn" onclick="toggleBox(this, 'scaffold')">💡 គន្លឹះណែនាំ</button>
+                <button class="small-btn ans-btn" onclick="toggleBox(this, 'answer')">✅ មើលចម្លើយ</button>
+            </div>
+            <div class="scaffold-box"><strong>ជំហានគិត៖</strong> ដើម្បីឱ្យ <span class="math">A &rArr; r</span> មិនពិត ត្រូវតែ <span class="math">ត(A) = 1</span> និង <span class="math">ត(r) = 0</span>។</div>
+            <div class="answer-box" id="ans-q9"></div>
+        </div>
+
+        <div class="question-card" data-level="3" data-qid="q10">
+            <span class="badge badge-3">កម្រិតទី៣៖ ត្រិះរិះស៊ីជម្រៅ</span>
+            <div class="q-text">១០. ក្នុងចំណោមសំណើសមាសខាងក្រោម តើមួយណាជាសំណើ<u>ពិតជានិច្ច</u> ទោះបី <span class="math">p</span> និង <span class="math">q</span> មានតម្លៃភាពពិតយ៉ាងណាក៏ដោយ?</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q10" value="0"> ក. <span class="math">(p &and; q) &rArr; (p &or; q)</span></label>
+                <label class="option-label"><input type="radio" name="q10" value="1"> ខ. <span class="math">(p &or; q) &rArr; (p &and; q)</span></label>
+                <label class="option-label"><input type="radio" name="q10" value="2"> គ. <span class="math">(p &rArr; q) &rArr; (q &rArr; p)</span></label>
+                <label class="option-label"><input type="radio" name="q10" value="3"> ឃ. <span class="math">p &and; <span class="overbar">p</span></span></label>
+            </div>
+            <div class="action-row">
+                <button class="small-btn" onclick="toggleBox(this, 'scaffold')">💡 គន្លឹះណែនាំ</button>
+                <button class="small-btn ans-btn" onclick="toggleBox(this, 'answer')">✅ មើលចម្លើយ</button>
+            </div>
+            <div class="scaffold-box"><strong>ជំហានគិត៖</strong> រកករណីដែលអាចធ្វើឱ្យ <span class="math">1 &rArr; 0</span> កើតឡើង។</div>
+            <div class="answer-box" id="ans-q10"></div>
+        </div>
+    </div>
+
+    <!-- PART II: 3 WRITTEN EXERCISES -->
+    <div class="section-title">ផ្នែកទី ២៖ លំហាត់សរសេរ និងស្រាយបញ្ជាក់ ចំនួន ៣ លំហាត់</div>
+
+    <div class="question-card" data-level="1">
+        <span class="badge badge-1">លំហាត់សរសេរទី ១ — កម្រិតទី១</span>
+        <div class="q-text">លំហាត់ទី ១៖ គេមានសំណើ <span class="math">r</span>៖ «<span class="math">24</span> ជាពហុគុណនៃ <span class="math">6</span>» និង <span class="math">s</span>៖ «<span class="math">24</span> ជាចំនួនគត់គូ»។ សរសេរឃ្លាប្រយោគនៃ <span class="math">r &and; s</span>, <span class="math">r &or; s</span>, <span class="math"><span class="overbar">r</span></span> និងកំណត់តម្លៃភាពពិតរបស់វា។</div>
+        <textarea class="written-area" id="w1" placeholder="សរសេរដំណោះស្រាយរបស់អ្នកនៅទីនេះ..."></textarea>
+        <div class="upload-box">
+            <label class="upload-label" for="file-w1" onclick="markPhotoAction()">📷 ថតរូប ឬ Upload រូបភាពចម្លើយ (លំហាត់ទី 1)</label>
+            <input type="file" id="file-w1" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'img-w1', 'w1')">
+            <div id="fname-w1" style="font-size:0.85rem; color:#475569; margin-top:6px;">មិនទាន់មានរូបភាព Upload ទេ</div>
+            <img id="img-w1" class="img-preview" alt="Preview">
+        </div>
+        <div class="action-row">
+            <button class="small-btn" onclick="toggleBox(this, 'scaffold')">💡 គ្រោងឆ្អឹងជំនួយ</button>
+            <button class="small-btn ans-btn" onclick="toggleBox(this, 'answer')">✅ មើលអត្រាកំណែ</button>
+        </div>
+        <div class="scaffold-box"><strong>គ្រោងឆ្អឹងជំនួយ៖</strong> <span class="math">ត(r) = 1</span> និង <span class="math">ត(s) = 1</span>។ ប្រើ «និង» សម្រាប់ <span class="math">&and;</span> និង «ឬ» សម្រាប់ <span class="math">&or;</span>។</div>
+        <div class="answer-box" id="ans-w1"></div>
+    </div>
+
+    <div class="question-card" data-level="2">
+        <span class="badge badge-2">លំហាត់សរសេរទី ២ — កម្រិតទី២</span>
+        <div class="q-text">លំហាត់ទី ២៖ គេមាន <span class="math">p</span>៖ «សុខាខិតខំរៀនសូត្រ» និង <span class="math">q</span>៖ «សុខាប្រឡងជាប់និទ្ទេស A»។ សរសេរ <span class="math">p &rArr; q</span>, <span class="math">q &rArr; p</span>, <span class="math"><span class="overbar">q</span> &rArr; <span class="overbar">p</span></span>, <span class="math">p &hArr; q</span> និងសន្និដ្ឋានពេល <span class="math">p &rArr; q</span> ពិត តែសុខាមិនជាប់និទ្ទេស A។</div>
+        <textarea class="written-area" id="w2" placeholder="សរសេរដំណោះស្រាយរបស់អ្នកនៅទីនេះ..."></textarea>
+        <div class="upload-box">
+            <label class="upload-label" for="file-w2" onclick="markPhotoAction()">📷 ថតរូប ឬ Upload រូបភាពចម្លើយ (លំហាត់ទី 2)</label>
+            <input type="file" id="file-w2" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'img-w2', 'w2')">
+            <div id="fname-w2" style="font-size:0.85rem; color:#475569; margin-top:6px;">មិនទាន់មានរូបភាព Upload ទេ</div>
+            <img id="img-w2" class="img-preview" alt="Preview">
+        </div>
+        <div class="action-row">
+            <button class="small-btn" onclick="toggleBox(this, 'scaffold')">💡 គ្រោងឆ្អឹងជំនួយ</button>
+            <button class="small-btn ans-btn" onclick="toggleBox(this, 'answer')">✅ មើលអត្រាកំណែ</button>
+        </div>
+        <div class="scaffold-box"><strong>គ្រោងឆ្អឹងជំនួយ៖</strong> ប្រើសមមូល <span class="math">(p &rArr; q) &hArr; (<span class="overbar">q</span> &rArr; <span class="overbar">p</span>)</span>។</div>
+        <div class="answer-box" id="ans-w2"></div>
+    </div>
+
+    <div class="question-card" data-level="3">
+        <span class="badge badge-3">លំហាត់សរសេរទី ៣ — កម្រិតទី៣</span>
+        <div class="q-text">លំហាត់ទី ៣៖ ចំពោះ <span class="math">x &isin; &#8477;</span> គេមាន <span class="math">p</span>៖ <span class="math">x<sup>2</sup> + x - 2 = 0</span> និង <span class="math">q</span>៖ <span class="math">x = 1</span> ឬ <span class="math">x = -2</span>។ បង្ហាញថា <span class="math">p &rArr; q</span> និង <span class="math">q &rArr; p</span> ពិត រួចសន្និដ្ឋាន <span class="math">p &hArr; q</span> និងសង់តារាងភាពពិតនៃ <span class="math">(p &rArr; q) &and; (q &rArr; p)</span>។</div>
+        <textarea class="written-area" id="w3" placeholder="សរសេរដំណោះស្រាយ និងការស្រាយបញ្ជាក់របស់អ្នកនៅទីនេះ..."></textarea>
+        <div class="upload-box">
+            <label class="upload-label" for="file-w3" onclick="markPhotoAction()">📷 ថតរូប ឬ Upload រូបភាពចម្លើយ (លំហាត់ទី 3)</label>
+            <input type="file" id="file-w3" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'img-w3', 'w3')">
+            <div id="fname-w3" style="font-size:0.85rem; color:#475569; margin-top:6px;">មិនទាន់មានរូបភាព Upload ទេ</div>
+            <img id="img-w3" class="img-preview" alt="Preview">
+        </div>
+        <div class="action-row">
+            <button class="small-btn" onclick="toggleBox(this, 'scaffold')">💡 គ្រោងឆ្អឹងជំនួយ</button>
+            <button class="small-btn ans-btn" onclick="toggleBox(this, 'answer')">✅ មើលអត្រាកំណែ</button>
+        </div>
+        <div class="scaffold-box"><strong>គ្រោងឆ្អឹងជំនួយ៖</strong> បំបែក <span class="math">(x - 1)(x + 2) = 0</span> និងជំនួសតម្លៃ <span class="math">x</span> ដើម្បីផ្ទៀងផ្ទាត់។</div>
+        <div class="answer-box" id="ans-w3"></div>
+    </div>
+
+    <!-- Submit Section -->
+    <div style="text-align: center; margin: 30px 0;">
+        <button class="btn btn-active" id="submitBtn" style="font-size: 1.15rem; padding: 14px 35px;" onclick="handleManualSubmit()">📤 ប្រគល់កិច្ចការ និងបញ្ជូនទៅ Google Sheets</button>
+        <div id="scoreBanner" class="score-banner"></div>
+    </div>
+</div>
+
+<script>
+    const GAS_WEB_APP_URL = "";
+    const LOCK_STORAGE_KEY = "g10_logic_exam_smart_v1";
+    const MAX_VIOLATIONS = 2;
+
+    let currentFontSize = 16;
+    let violations = 0;
+    let isLockedOut = false;
+    let isSubmitted = false;
+    let lastViolationTime = 0;
+    let isPhotoAction = false;
+    let hiddenTimestamp = 0;
+
+    const uploadedImages = { w1: "", w2: "", w3: "" };
+
+    const EXPLANATIONS = {
+        q1: "<strong>ចម្លើយត្រឹមត្រូវ៖ គ. គាត់ជាសិស្សពូកែ។</strong> ព្រោះមិនដឹងថា «គាត់» សំដៅលើនរណា។",
+        q2: "<strong>ចម្លើយត្រឹមត្រូវ៖ ខ. ដារ៉ាជាសិស្សមិនចូលចិត្តរៀនគណិតវិទ្យា។</strong>",
+        q3: "<strong>ចម្លើយត្រឹមត្រូវ៖ ក. ត(p &and; q) = 0</strong> ព្រោះ <span class='math'>ត(p)=0</span> និង <span class='math'>ត(q)=1</span>។",
+        q4: "<strong>ចម្លើយត្រឹមត្រូវ៖ ខ. នៅពេល p និង q មិនពិតទាំងពីរ</strong> (<span class='math'>0 &or; 0 = 0</span>)។",
+        q5: "<strong>ចម្លើយត្រឹមត្រូវ៖ ឃ. បើ 2 + 3 = 5 នោះ 4 &lt; 1</strong> (1 &rArr; 0 ស្មើ 0)។",
+        q6: "<strong>ចម្លើយត្រឹមត្រូវ៖ គ. <span class='math'><span class='overbar'>q</span> &rArr; <span class='overbar'>p</span></span></strong> (សំណើផ្ទុយឆ្លាស់)។",
+        q7: "<strong>ចម្លើយត្រឹមត្រូវ៖ ក. ត(<span class='overbar'>s</span>) = 0</strong> ព្រោះ <span class='math'>14 &lt; 36</span> ពិត ដូច្នេះ <span class='math'>ត(s)=1</span> និង <span class='math'>ត(<span class='overbar'>s</span>)=0</span>។",
+        q8: "<strong>ចម្លើយត្រឹមត្រូវ៖ ខ. មិនពិត ព្រោះបើ x = -3 នាំឱ្យ p ពិត តែ q មិនពិត</strong>។",
+        q9: "<strong>ចម្លើយត្រឹមត្រូវ៖ ឃ. 1, 1, 0</strong> ព្រោះ <span class='math'>ត(p&and;q)=1</span> និង <span class='math'>ត(r)=0</span>។",
+        q10: "<strong>ចម្លើយត្រឹមត្រូវ៖ ក. (p &and; q) &rArr; (p &or; q)</strong> ពិតជានិច្ច។",
+        w1: "<strong>អត្រាកំណែ លំហាត់ទី ១៖</strong><br>- <span class='math'>r &and; s</span>៖ «24 ជាពហុគុណនៃ 6 និងជាចំនួនគត់គូ»។<br>- <span class='math'>r &or; s</span>៖ «24 ជាពហុគុណនៃ 6 ឬជាចំនួនគត់គូ»។<br>- <span class='math'><span class='overbar'>r</span></span>៖ «24 មិនមែនជាពហុគុណនៃ 6»។<br>- តម្លៃភាពពិត៖ <span class='math'>ត(r&and;s)=1, ត(r&or;s)=1, ត(<span class='overbar'>r</span>)=0</span>។",
+        w2: "<strong>អត្រាកំណែ លំហាត់ទី ២៖</strong><br>- <span class='math">p &rArr; q</span>៖ «បើសុខាខិតខំរៀនសូត្រ នោះសុខាប្រឡងជាប់និទ្ទេស A»។<br>- <span class='math">q &rArr; p</span>៖ «បើសុខាប្រឡងជាប់និទ្ទេស A នោះសុខាខិតខំរៀនសូត្រ»។<br>- <span class='math"><span class='overbar'>q</span> &rArr; <span class='overbar'>p</span></span>៖ «បើសុខាមិនប្រឡងជាប់និទ្ទេស A នោះសុខាមិនខិតខំរៀនសូត្រ»។<br>- <span class='math">p &hArr; q</span>៖ «សុខាខិតខំរៀនសូត្រ លុះត្រាតែសុខាប្រឡងជាប់និទ្ទេស A»។<br>- សន្និដ្ឋាន៖ <strong>សុខាមិនខិតខំរៀនសូត្រ</strong>។",
+        w3: "<strong>អត្រាកំណែ លំហាត់ទី ៣៖</strong><br>- <span class='math">x<sup>2</sup>+x-2=0 &rArr; (x-1)(x+2)=0 &rArr; x=1</span> ឬ <span class='math">x=-2</span> (<span class='math'>p&rArr;q</span> ពិត)។<br>- ជំនួស <span class='math">x=1</span> និង <span class='math">x=-2</span> បាន <span class='math">0</span> (<span class='math'>q&rArr;p</span> ពិត)។<br>- ដូច្នេះ <span class='math">p&hArr;q</span> ពិត និងតារាងភាពពិតនៃ <span class='math">(p&rArr;q)&and;(q&rArr;p)</span> មានតម្លៃ 1 នៅជួរ (1,1) និង (0,0)។"
+    };
+
+    window.addEventListener("DOMContentLoaded", () => {
+        try {
+            const saved = JSON.parse(localStorage.getItem(LOCK_STORAGE_KEY) || "{}");
+            if (typeof saved.violations === "number") {
+                violations = saved.violations;
+                updateViolationUI();
+            }
+            if (saved.isLockedOut) {
+                triggerPermanentLockout(true);
+            } else if (saved.isSubmitted) {
+                isSubmitted = true;
+                lockAllInputs();
+                unlockAnswerUI();
+            }
+        } catch (e) {}
+    });
+
+    function saveState() {
+        try {
+            localStorage.setItem(LOCK_STORAGE_KEY, JSON.stringify({
+                violations,
+                isLockedOut,
+                isSubmitted
+            }));
+        } catch (e) {}
+    }
+
+    function updateViolationUI() {
+        const badge = document.getElementById("violationBadge");
+        badge.textContent = `ការរំលោភ៖ ${violations} / ${MAX_VIOLATIONS} ដង`;
+    }
+
+    function markPhotoAction() {
+        isPhotoAction = true;
+        setTimeout(() => {
+            isPhotoAction = false;
+        }, 60000);
+    }
+
+    function handleImageUpload(input, imgId, wKey) {
+        const file = input.files && input.files[0];
+        isPhotoAction = false;
+        if (!file) return;
+
+        const fnameEl = document.getElementById("fname-" + wKey);
+        const imgEl = document.getElementById(imgId);
+        fnameEl.textContent = "📷 រូបភាព៖ " + file.name;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            uploadedImages[wKey] = e.target.result;
+            imgEl.src = e.target.result;
+            imgEl.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Smart visibility tracking:
+    // - No warning when phone screen turns off / locks or when taking a photo & returning to upload
+    // - Warns on tab switch outside photo/upload mode or when pasting external copied text
+    document.addEventListener("visibilitychange", () => {
+        if (isSubmitted || isLockedOut) return;
+
+        if (document.hidden) {
+            hiddenTimestamp = Date.now();
+        } else {
+            const awayMs = hiddenTimestamp ? (Date.now() - hiddenTimestamp) : 0;
+            hiddenTimestamp = 0;
+
+            if (isPhotoAction || awayMs > 25000) {
+                isPhotoAction = false;
+                return;
+            }
+            recordViolation("ប្រព័ន្ធបានរកឃើញការប្តូរ Tab នៅក្រៅដំណើរការថត/Upload រូបភាពចម្លើយ។");
+        }
+    });
+
+    document.addEventListener("paste", (e) => {
+        if (isSubmitted || isLockedOut) return;
+        const target = e.target;
+        if (target && (target.tagName === "TEXTAREA" || target.tagName === "INPUT")) {
+            recordViolation("ប្រព័ន្ធបានរកឃើញការ Paste អត្ថបទពីខាងក្រៅ។");
+        }
+    });
+
+
+    // ===== Anti-AI Sidebar / Split-View / Same-Tab AI Panel Guard =====
+    let baselineWidth = window.innerWidth;
+    let baselineHeight = window.innerHeight;
+    let resizeCheckTimer = null;
+
+    window.addEventListener("resize", () => {
+        if (isSubmitted || isLockedOut || isPhotoAction) return;
+        clearTimeout(resizeCheckTimer);
+        resizeCheckTimer = setTimeout(() => {
+            if (!document.hasFocus() || document.hidden || isPhotoAction || isSubmitted || isLockedOut) return;
+            const curW = window.innerWidth;
+            const curH = window.innerHeight;
+
+            // If width shrinks by > 22% on desktop/tablet while staying focused (e.g. AI sidebar / split panel opened)
+            if (baselineWidth > 650 && curW < baselineWidth * 0.78) {
+                baselineWidth = curW;
+                recordViolation("ប្រព័ន្ធបានរកឃើញការបើក Panel / Sidebar ឬបង្រួមផ្ទាំងប្រឡង (អាចជាមុខងារ AI លើ Tab ដដែល)។");
+                return;
+            }
+            if (curW > baselineWidth) baselineWidth = curW;
+            if (curH > baselineHeight) baselineHeight = curH;
+        }, 350);
+    });
+
+    // Block shortcuts often used to open AI sidebars, DevTools, or inspect elements
+    document.addEventListener("keydown", (e) => {
+        if (isSubmitted || isLockedOut) return;
+        const keyUpper = (e.key || "").toUpperCase();
+        if (
+            e.key === "F12" ||
+            (e.ctrlKey && e.shiftKey && ["I", "J", "C", "E"].includes(keyUpper)) ||
+            (e.altKey && e.shiftKey) ||
+            (e.ctrlKey && ["U", "S", "P"].includes(keyUpper))
+        ) {
+            e.preventDefault();
+            recordViolation("ហាមចុចផ្លូវកាត់បើកឧបករណ៍ជំនួយ / AI / Inspect ក្នុងពេលប្រឡង។");
+        }
+    });
+
+    // Block dragging text/images out to a side panel or dropping external text/AI snippets
+    document.addEventListener("dragstart", (e) => {
+        if (!isSubmitted) e.preventDefault();
+    });
+
+    document.addEventListener("drop", (e) => {
+        if (!isSubmitted) {
+            e.preventDefault();
+            recordViolation("ហាមទាញទម្លាក់ (Drag & Drop) អត្ថបទ ឬមាតិកាពីខាងក្រៅចូលក្នុងផ្ទាំងប្រឡង។");
+        }
+    });
+
+    document.addEventListener("contextmenu", (e) => {
+        if (!isSubmitted) e.preventDefault();
+    });
+
+    function recordViolation(reasonText) {
+        const now = Date.now();
+        if (now - lastViolationTime < 1000) return;
+        lastViolationTime = now;
+
+        violations++;
+        updateViolationUI();
+        saveState();
+
+        if (violations === 1) {
+            document.getElementById("modalTitle").textContent = "⚠️ ការព្រមានលើកទី ១!";
+            document.getElementById("modalText").innerHTML =
+                `${reasonText}<br>` +
+                "<strong>ប្រសិនបើកើតឡើងម្តងទៀត (លើកទី ២) ប្រព័ន្ធនឹងបិទការប្រឡងភ្លាម ហើយអ្នកនឹងចូលប្រឡងវិញលែងបានទេ!</strong>";
+            document.getElementById("modalBtn").textContent = "ខ្ញុំយល់ហើយ — បន្តប្រឡង";
+            document.getElementById("antiCheatModal").style.display = "flex";
+        } else if (violations >= MAX_VIOLATIONS) {
+            triggerPermanentLockout(false);
+        }
+    }
+
+    function closeAntiCheatModal() {
+        if (isLockedOut) return;
+        document.getElementById("antiCheatModal").style.display = "none";
+    }
+
+    function triggerPermanentLockout(fromStorage) {
+        isLockedOut = true;
+        saveState();
+        lockAllInputs();
+
+        document.getElementById("modalTitle").textContent = "🚫 គ្រប់ ២ ដង — បិទការប្រឡង!";
+        document.getElementById("modalText").innerHTML =
+            "អ្នកបានបំពានបទបញ្ជាប្រឡងគ្រប់កំណត់ <strong>២ ដង</strong> (ប្តូរ Tab ឬ Copy-Paste ពីខាងក្រៅ)។ អ្នកត្រូវបានបិទមិនឱ្យបន្តធ្វើ និង<strong>ចូលប្រឡងវិញលែងបានទេ</strong>។";
+        document.getElementById("modalBtn").style.display = "none";
+        document.getElementById("antiCheatModal").style.display = "flex";
+
+        const statusBar = document.getElementById("statusBar");
+        statusBar.innerHTML = `<div>🚫 <strong>ត្រូវបានបិទការប្រឡងជាស្ថាពរ</strong> (${violations} / ${MAX_VIOLATIONS} ដង)។</div><div class="violation-pill">បិទជាស្ថាពរ</div>`;
+
+        if (!fromStorage && !isSubmitted) {
+            finalizeSubmission("Locked - 2 Violations");
+        }
+    }
+
+    function lockAllInputs() {
+        document.querySelectorAll("input[type='radio'], textarea, .student-info-bar input, input[type='file']").forEach(el => {
+            el.disabled = true;
+        });
+        const submitBtn = document.getElementById("submitBtn");
+        submitBtn.disabled = true;
+    }
+
+    function unlockAnswerUI() {
+        for (const key in EXPLANATIONS) {
+            const box = document.getElementById("ans-" + key);
+            if (box) {
+                box.innerHTML = EXPLANATIONS[key];
+                box.style.display = "block";
+            }
+        }
+        document.querySelectorAll(".ans-btn").forEach(btn => {
+            btn.style.display = "inline-block";
+        });
+        document.getElementById("globalAnsBtn").style.display = "inline-block";
+    }
+
+    function changeFontSize(delta) {
+        currentFontSize += delta * 2;
+        if (currentFontSize < 12) currentFontSize = 12;
+        if (currentFontSize > 24) currentFontSize = 24;
+        document.body.style.fontSize = currentFontSize + "px";
+    }
+
+    function toggleRefTable() {
+        const el = document.getElementById("refTable");
+        el.style.display = (el.style.display === "block") ? "none" : "block";
+    }
+
+    function toggleBox(btn, type) {
+        if (type === "answer" && !isSubmitted && !isLockedOut) {
+            alert("សូមប្រគល់កិច្ចការជាមុនសិន ទើបអាចមើលចម្លើយបាន។");
+            return;
+        }
+        const card = btn.closest(".question-card");
+        const box = card.querySelector("." + type + "-box");
+        box.style.display = (box.style.display === "block") ? "none" : "block";
+    }
+
+    function toggleAllScaffolds() {
+        const boxes = document.querySelectorAll(".scaffold-box");
+        const anyHidden = Array.from(boxes).some(b => b.style.display !== "block");
+        boxes.forEach(b => b.style.display = anyHidden ? "block" : "none");
+    }
+
+    function toggleAllAnswers() {
+        if (!isSubmitted && !isLockedOut) return;
+        const boxes = document.querySelectorAll(".answer-box");
+        const anyHidden = Array.from(boxes).some(b => b.style.display !== "block");
+        boxes.forEach(b => b.style.display = anyHidden ? "block" : "none");
+    }
+
+    function filterLevel(level, btn) {
+        document.querySelectorAll(".tab-btn").forEach(t => t.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".question-card").forEach(card => {
+            card.style.display = (level === "all" || card.getAttribute("data-level") === level) ? "block" : "none";
+        });
+    }
+
+    function collectPayload(statusLabel) {
+        const qcmAnswers = {};
+        document.querySelectorAll("#qcm-container .question-card").forEach(card => {
+            const qid = card.getAttribute("data-qid");
+            const selected = card.querySelector("input[type='radio']:checked");
+            qcmAnswers[qid] = selected ? selected.value : "";
+        });
+
+        return {
+            studentName: document.getElementById("studentName").value.trim(),
+            studentClass: document.getElementById("studentClass").value.trim(),
+            studentId: document.getElementById("studentId").value.trim(),
+            qcmAnswers,
+            written1: document.getElementById("w1").value.trim(),
+            written2: document.getElementById("w2").value.trim(),
+            written3: document.getElementById("w3").value.trim(),
+            image1: uploadedImages.w1 || "",
+            image2: uploadedImages.w2 || "",
+            image3: uploadedImages.w3 || "",
+            violations,
+            status: statusLabel
+        };
+    }
+
+    function handleManualSubmit() {
+        if (isSubmitted || isLockedOut) return;
+
+        const name = document.getElementById("studentName").value.trim();
+        const studentClass = document.getElementById("studentClass").value.trim();
+        if (!name || !studentClass) {
+            alert("⚠️ សូមបំពេញ «ឈ្មោះសិស្ស» និង «ថ្នាក់ទី» ជាមុនសិន!");
+            return;
+        }
+
+        const ok = confirm("តើអ្នកប្រាកដថាចង់ប្រគល់កិច្ចការឥឡូវនេះមែនទេ? បន្ទាប់ពីប្រគល់រួច អ្នកមិនអាចកែចម្លើយបានទេ។");
+        if (!ok) return;
+
+        finalizeSubmission("Submitted");
+    }
+
+    async function finalizeSubmission(statusLabel) {
+        isSubmitted = true;
+        saveState();
+        lockAllInputs();
+
+        const payload = collectPayload(statusLabel);
+        const banner = document.getElementById("scoreBanner");
+        banner.style.display = "block";
+        banner.innerHTML = "⏳ កំពុងបញ្ជូនពិន្ទុ និងចម្លើយសរសេរ (រួមទាំងរូបភាពប្រសិនបើមាន) ទៅ Google Sheets...";
+
+        if (GAS_WEB_APP_URL) {
+            try {
+                const res = await fetch(GAS_WEB_APP_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+
+                if (result.ok) {
+                    unlockAnswerUI();
+                    banner.innerHTML =
+                        `✅ បានបញ្ជូនទៅ Google Sheets រួចរាល់! (${payload.studentName || "សិស្ស"} — ថ្នាក់ ${payload.studentClass || ""})<br>` +
+                        `ពិន្ទុ QCM៖ <strong>${result.score} / ${result.total}</strong> (${result.percent}%) · ចំនួនដងរំលោភ៖ <strong>${violations}</strong>`;
+                    return;
+                }
+            } catch (err) {
+                banner.innerHTML = "⚠️ មិនអាចភ្ជាប់ទៅ Google Sheets បានភ្លាមៗទេ សូមពិនិត្យអ៊ីនធឺណិត ឬ Link Apps Script។";
+                return;
+            }
+        }
+
+        unlockAnswerUI();
+        banner.innerHTML =
+            `📋 បានកត់ត្រាក្នុង Browser (មិនទាន់ដាក់ <code>GAS_WEB_APP_URL</code> សម្រាប់បញ្ជូនទៅ Google Sheets)<br>` +
+            `សិស្ស៖ <strong>${payload.studentName || "មិនទាន់បញ្ចូល"}</strong> · ចំនួនដងរំលោភ៖ <strong>${violations}</strong>`;
+    }
+</script>
+
+</body>
+</html>
